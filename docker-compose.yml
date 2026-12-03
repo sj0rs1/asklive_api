@@ -31,8 +31,8 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
-    expose:
-      - "8080"
+    ports:
+      - "8080:8080"
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE}
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER}

@@ -15,13 +15,19 @@ import java.util.List;
 
 /**
  * Tokens are checked by AuthService, so Spring Security only has to let everything through.
- * CORS is opened up for the local React dev server.
+ * CORS is opened up for the local React dev server and the deployed frontend.
  */
 @Configuration
 public class SecurityConfig {
 
-    private static final List<String> DEV_ORIGIN_PATTERNS =
-            List.of("http://localhost:*", "http://127.0.0.1:*");
+    private static final List<String> ALLOWED_ORIGIN_PATTERNS =
+            List.of(
+                    "http://localhost:*",
+                    "http://127.0.0.1:*",
+                    // Deployed frontend is served from the VPS on port 80 and calls the
+                    // API directly on port 8080 (cross-origin).
+                    "http://10.69.0.85",
+                    "http://10.69.0.85:*");
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -38,7 +44,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOriginPatterns(DEV_ORIGIN_PATTERNS);
+        configuration.setAllowedOriginPatterns(ALLOWED_ORIGIN_PATTERNS);
         configuration.setAllowedMethods(
                 List.of(HttpMethod.GET.name(), HttpMethod.POST.name(), HttpMethod.PATCH.name(),
                         HttpMethod.DELETE.name(), HttpMethod.OPTIONS.name()));

@@ -131,8 +131,8 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Prefetch dependencies and build coverage report
-        run: ./gradlew clean test jacocoTestReport sonarResolver prefetchDependencies
+      - name: Build coverage report and prefetch Sonar scanner
+        run: ./gradlew clean test jacocoTestReport sonarResolver
 
       - name: Update system & Install OpenVPN
         run: |

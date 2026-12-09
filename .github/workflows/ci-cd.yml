@@ -131,6 +131,9 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
+      - name: Prefetch dependencies and build coverage report
+        run: ./gradlew clean test jacocoTestReport sonarResolver prefetchDependencies
+
       - name: Update system & Install OpenVPN
         run: |
           sudo apt update
@@ -146,8 +149,8 @@ jobs:
           username: ${{ secrets.OPENVPN_USER }}
           password: ${{ secrets.OPENVPN_PASSWORD }}
 
-      - name: Build and analyze
+      - name: Sonar scan
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-        run: ./gradlew clean jacocoTestReport sonar --info
+        run: ./gradlew sonar --offline --info

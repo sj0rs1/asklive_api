@@ -48,6 +48,13 @@ services:
       - "8083:9000"
     environment:
       - SONAR_JAVA_OPTS=-Xmx1G
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
 
 volumes:
   mysql_data:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:

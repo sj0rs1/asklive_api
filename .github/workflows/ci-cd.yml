@@ -64,7 +64,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
 
     steps:
       - uses: actions/checkout@v4
@@ -73,7 +72,7 @@ jobs:
           name: compiled-backend-jar
           path: build/libs/
 
-      - name: Install OpenVPN # updates system & installs openvpn
+      - name: Update system & Install OpenVPN
         run: |
           sudo apt update
           sudo apt install -y openvpn openvpn-systemd-resolved
@@ -128,3 +127,27 @@ jobs:
         with:
           path: ~/.sonar/cache
           key: ${{ runner.os }}-sonar
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Update system & Install OpenVPN
+        run: |
+          sudo apt update
+          sudo apt install -y openvpn openvpn-systemd-resolved
+
+      - name: Write VPN config # writes out OPENVPN_CONFIG secret to a file so it can be used to authenticate
+        run: echo "${{ secrets.OPENVPN_CONFIG }}" > client.ovpn
+
+      - name: Connect to VPN
+        uses: kota65535/github-openvpn-connect-action@v3 # https://github.com/kota65535/github-openvpn-connect-action , also installs OpenVPN
+        with:
+          config_file: client.ovpn
+          username: ${{ secrets.OPENVPN_USER }}
+          password: ${{ secrets.OPENVPN_PASSWORD }}
+
+      - name: Build and analyze
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        run: ./gradlew clean jacocoTestReport sonar --info

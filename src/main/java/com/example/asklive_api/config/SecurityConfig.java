@@ -24,8 +24,6 @@ public class SecurityConfig {
             List.of(
                     "http://localhost:*",
                     "http://127.0.0.1:*",
-                    // Deployed frontend is served from the VPS on port 80 and calls the
-                    // API directly on port 8080 (cross-origin).
                     "http://10.69.0.85",
                     "http://10.69.0.85:*");
 

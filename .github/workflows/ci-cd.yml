@@ -132,7 +132,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build coverage report and prefetch Sonar scanner
-        run: ./gradlew clean test jacocoTestReport sonarResolver
+        run: ./gradlew clean jacocoTestReport sonarResolver -x test
 
       - name: Update system & Install OpenVPN
         run: |

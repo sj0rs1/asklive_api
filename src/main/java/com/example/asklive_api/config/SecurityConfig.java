@@ -1,5 +1,6 @@
 package com.example.asklive_api.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -13,19 +14,15 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
-/**
- * Tokens are checked by AuthService, so Spring Security only has to let everything through.
- * CORS is opened up for the local React dev server and the deployed frontend.
- */
 @Configuration
 public class SecurityConfig {
 
-    private static final List<String> ALLOWED_ORIGIN_PATTERNS =
-            List.of(
-                    "http://localhost:*",
-                    "http://127.0.0.1:*",
-                    "http://10.69.0.85",
-                    "http://10.69.0.85:*");
+    private final List<String> allowedOriginPatterns;
+
+    public SecurityConfig(
+            @Value("${app.cors.allowed-origin-patterns}") List<String> allowedOriginPatterns) {
+        this.allowedOriginPatterns = allowedOriginPatterns;
+    }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -42,7 +39,7 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOriginPatterns(ALLOWED_ORIGIN_PATTERNS);
+        configuration.setAllowedOriginPatterns(allowedOriginPatterns);
         configuration.setAllowedMethods(
                 List.of(HttpMethod.GET.name(), HttpMethod.POST.name(), HttpMethod.PATCH.name(),
                         HttpMethod.DELETE.name(), HttpMethod.OPTIONS.name()));

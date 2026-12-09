@@ -40,7 +40,7 @@ services:
     networks:
       - asklive_network
 
-  sonarqube: 
+  sonarqube:
     image: sonarqube:latest
     container_name: sonarqube
     restart: unless-stopped
